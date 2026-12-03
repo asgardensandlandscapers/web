@@ -1,0 +1,170 @@
+---
+import { siteConfig } from '@/data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  faqSchema?: boolean;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Service';
+}
+
+const {
+  title,
+  description = siteConfig.metaDefaultDescription,
+  canonicalPath = Astro.url.pathname,
+  ogImage,
+  breadcrumbs = [],
+  faqSchema = false,
+  pageType = 'WebPage',
+} = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://asnurserylandscapers.example';
+const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${siteBase}${ogImage}`
+  : `${siteBase}${siteConfig.images.heroCourtyard.src}`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'LocalBusiness',
+    '@id': `${siteBase}/#organization`,
+    name: siteConfig.brandName,
+    description: siteConfig.metaDefaultDescription,
+    url: siteBase,
+    image: resolvedOgImage,
+    telephone: '+91-77025-99102',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Kadiam, Rajahmundry',
+      addressRegion: 'Andhra Pradesh',
+      addressCountry: 'IN',
+    },
+    areaServed: [
+      {
+        '@type': 'State',
+        name: 'Andhra Pradesh',
+        containedInPlace: { '@type': 'Country', name: 'India' },
+      },
+      {
+        '@type': 'State',
+        name: 'Telangana',
+        containedInPlace: { '@type': 'Country', name: 'India' },
+      },
+    ],
+    knowsAbout: [
+      'Landscape Architecture',
+      'Residential Garden Design',
+      'Plant Nursery Supply',
+      'Terrace and Courtyard Gardens',
+      'Turnkey Landscape Execution',
+      'Drip Irrigation and Lawn Turfing',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Landscaping & Nursery Services',
+      itemListElement: siteConfig.services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: service.title,
+          description: service.shortSummary,
+        },
+      })),
+    },
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteBase}/#website`,
+    url: siteBase,
+    name: siteConfig.brandName,
+    inLanguage: 'en-IN',
+    publisher: { '@id': `${siteBase}/#organization` },
+  },
+  {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${siteBase}/#website` },
+    about: { '@id': `${siteBase}/#organization` },
+    inLanguage: 'en-IN',
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: `${siteBase}${crumb.url}`,
+    })),
+  });
+}
+
+if (faqSchema) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: siteConfig.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta name="theme-color" content="#14241C" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:site_name" content={siteConfig.brandName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedOgImage} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedOgImage} />
+
+<!-- Editorial Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- JSON-LD Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title="Page Not Found | A.S. Nursery & Landscapers"
+  description="The page you asked for could not be found. Return to A.S. Nursery & Landscapers."
+>
+  <section class="page-hero" style="min-height: calc(100svh - 12rem); display: flex; align-items: center;">
+    <div class="container container--narrow">
+      <p class="eyebrow">404</p>
+      <h1 class="display-title">This page has moved.</h1>
+      <p class="lead-copy" style="margin-top: 1.25rem; max-width: 46ch;">
+        The page you are looking for is not here. Go back to the home page, view our services, or
+        message us directly on WhatsApp.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
+        <a href="/" class="btn btn--primary">Go Back Home</a>
+        <a
+          href={siteConfig.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--outline-dark"
+        >
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

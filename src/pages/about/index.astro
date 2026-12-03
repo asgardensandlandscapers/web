@@ -1,0 +1,260 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TurnkeyProcess from '@/components/TurnkeyProcess.astro';
+import ContactCtaBand from '@/components/ContactCtaBand.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title="About Us | A.S. Nursery & Landscapers, Kadiam (Near Rajahmundry)"
+  description="Based in Kadiam near Rajahmundry, Andhra Pradesh, A.S. Nursery & Landscapers brings healthy Godavari-grown plants and complete start-to-finish landscaping across Andhra Pradesh and Telangana."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about/' },
+  ]}
+  pageType="AboutPage"
+>
+  <section class="page-hero about-hero">
+    <div class="container about-hero-grid">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">About</span>
+        </nav>
+        <p class="eyebrow">About Us &middot; Kadiam, Andhra Pradesh</p>
+        <h1 class="display-title">
+          Rooted in Kadiam, <span class="italic-accent">built for your space.</span>
+        </h1>
+        <p class="lead-copy" style="margin-top: 1.35rem;">
+          Based out of Kadiam near Rajahmundry, A.S. Nursery &amp; Landscapers takes away the
+          stress of coordinating separate workers and plant suppliers so you can step straight into
+          a finished garden.
+        </p>
+      </div>
+
+      <div class="media-frame" style="aspect-ratio: 3 / 4; max-height: 460px;">
+        <Image
+          src={siteConfig.images.waterCourtyard}
+          alt="Shaded courtyard garden with stone water spout, ferns, and warm afternoon light"
+          widths={[480, 760, 1000]}
+          sizes="(max-width: 960px) 100vw, 40vw"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy & Approach -->
+  <section class="section">
+    <div class="container about-story-grid">
+      <div class="reveal">
+        <p class="eyebrow">Our Approach</p>
+        <h2 class="section-title">We measure first, show you a visual plan, and finish the job.</h2>
+      </div>
+      <div class="about-prose reveal">
+        <p class="lead-copy">
+          Every home and plot has its own light and soil conditions: afternoon sun, shaded walls,
+          and where rainwater flows after a heavy shower.
+        </p>
+        <p class="body-copy">
+          That is why we never give rough guesses over the phone. We visit your property, take
+          exact measurements, create a visual garden design so you can see how it will look, and
+          share a clear quote. Once terms are agreed, we supply the plants, lay stone paths, set up
+          drip irrigation, and complete the entire garden from start to finish.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kadiam Nursery Heritage Section -->
+  <section class="section section--stone" aria-labelledby="kadiam-heading">
+    <div class="container kadiam-grid">
+      <div class="media-frame kadiam-media reveal">
+        <Image
+          src={siteConfig.images.nurserySanctuary}
+          alt="Sunlit nursery conservatory with lush palms, flowering shrubs, and terracotta pots"
+          widths={[480, 760, 1100]}
+          sizes="(max-width: 960px) 100vw, 46vw"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="kadiam-copy reveal">
+        <p class="eyebrow">Our Home Base</p>
+        <h2 id="kadiam-heading" class="section-title">
+          Based in Kadiam, near Rajahmundry.
+        </h2>
+        <p class="lead-copy">
+          Kadiam (also known as Kadiyam) in East Godavari is celebrated across India as the
+          country's plant capital and one of Asia's largest nursery belts.
+        </p>
+        <p class="body-copy">
+          Backed by a century-old horticultural tradition along the fertile alluvial banks of the
+          Godavari River, Kadiam and its neighbouring villages like Kadiyapulanka and Burrilanka
+          grow thousands of varieties of avenue trees, palms, indoor foliage, flowering shrubs, and
+          fruit saplings.
+        </p>
+        <p class="body-copy">
+          Generations of grafting, budding, and plant care expertise combined with Kadiam's warm
+          river-basin humidity give plants raised here strong roots and high survival rates when
+          brought directly to your garden anywhere in Andhra Pradesh or Telangana.
+        </p>
+
+        <div class="kadiam-highlights">
+          <div class="kadiam-fact">
+            <h3>Century-Old Nursery Legacy</h3>
+            <p>Rich Godavari alluvial soil and generational plant propagation skills.</p>
+          </div>
+          <div class="kadiam-fact">
+            <h3>Thousands of Varieties</h3>
+            <p>Avenue trees, palms, flowering bushes, indoor foliage, and lawn grass.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <TurnkeyProcess />
+
+  <!-- Regional Presence -->
+  <section class="section section--cream">
+    <div class="container">
+      <div class="reveal" style="margin-bottom: 2rem;">
+        <p class="eyebrow">Where We Work</p>
+        <h2 class="section-title">Serving Andhra Pradesh &amp; Telangana.</h2>
+      </div>
+
+      <div class="region-grid">
+        {
+          siteConfig.regionalProfiles.map((reg) => (
+            <div class="region-item reveal">
+              <h3>{reg.region}</h3>
+              <p>{reg.citiesCovered}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <ContactCtaBand
+    eyebrow="Get in Touch"
+    heading="Planning a garden or terrace in Andhra Pradesh or Telangana?"
+    subcopy="Send us a message on WhatsApp or call +91 77025 99102 to book an on-site visit and exact measurement."
+  />
+</BaseLayout>
+
+<style>
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  .about-story-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .about-prose {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .kadiam-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+  }
+
+  .kadiam-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .kadiam-copy {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .kadiam-highlights {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .kadiam-fact h3 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .kadiam-fact p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-body);
+  }
+
+  .region-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .region-item {
+    padding: 1.5rem;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .region-item h3 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+  }
+
+  .region-item p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-body);
+  }
+
+  @media (min-width: 720px) {
+    .kadiam-highlights {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .about-hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+
+    .about-story-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 4rem;
+    }
+
+    .kadiam-grid {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+
+    .region-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

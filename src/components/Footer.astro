@@ -1,0 +1,126 @@
+---
+import { siteConfig } from '@/data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">A.S. Nursery &amp; Landscapers</a>
+        <p class="footer-note">
+          Gardens, terraces, plants &amp; irrigation across Andhra Pradesh &amp; Telangana.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        {
+          siteConfig.nav.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))
+        }
+      </nav>
+    </div>
+
+    <hr class="hairline" />
+
+    <div class="footer-bottom">
+      <p class="footer-meta">
+        <span>{siteConfig.contact.nurseryAddress}</span>
+        <span class="footer-sep" aria-hidden="true">&middot;</span>
+        <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
+      </p>
+      <p class="footer-copy">
+        &copy; {new Date().getFullYear()} {siteConfig.brandName}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-forest-deep);
+    color: var(--ink-ivory);
+    padding-block: clamp(2.5rem, 4.5vw, 3.25rem) 1.85rem;
+    border-top: 1px solid var(--line-light);
+  }
+
+  .footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .footer-brand {
+    max-width: 32rem;
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink-ivory);
+  }
+
+  .footer-note {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ink-ivory-muted);
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.75rem;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-ivory-soft);
+  }
+
+  .footer-nav a,
+  .footer-meta a {
+    transition: color 0.25s ease;
+  }
+
+  .footer-nav a:hover,
+  .footer-meta a:hover {
+    color: var(--accent-brass-light);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+    color: var(--ink-ivory-muted);
+  }
+
+  .footer-meta,
+  .footer-copy {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  @media (min-width: 960px) {
+    .footer-top {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3rem;
+    }
+
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+</style>

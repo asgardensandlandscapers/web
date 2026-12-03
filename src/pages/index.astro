@@ -1,0 +1,455 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TurnkeyProcess from '@/components/TurnkeyProcess.astro';
+import ContactCtaBand from '@/components/ContactCtaBand.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title="A.S. Nursery & Landscapers | Garden Design, Plants & Landscaping in AP & Telangana"
+  description="Garden and terrace landscaping, healthy plants supply, drip irrigation systems, and garden maintenance across Andhra Pradesh & Telangana. We visit, measure, design, quote, and build start to finish."
+  transparentHeader={true}
+  faqSchema={true}
+  breadcrumbs={[{ name: 'Home', url: '/' }]}
+>
+  <!-- 1. HERO SECTION -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media">
+      <Image
+        src={siteConfig.images.heroCourtyard}
+        alt="Home courtyard garden with flowering trees, stone stepping paths, soft grasses, and a quiet water bowl"
+        widths={[640, 1080, 1600, 2000]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-top-block">
+        <p class="hero-eyebrow">Andhra Pradesh &amp; Telangana &middot; Plant Nursery &amp; Garden Design</p>
+        <h1 class="hero-title">
+          Beautiful Gardens, <span class="italic-accent">Built From Start to Finish.</span>
+        </h1>
+        <p class="hero-lead">
+          We visit your home or plot to take exact measurements, show you a clear picture of how
+          your garden will look with a transparent quote, and handle everything from soil to
+          planting so you do not need to do anything.
+        </p>
+      </div>
+
+      <div class="hero-actions">
+        <a
+          href={siteConfig.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--light"
+        >
+          Chat on WhatsApp
+        </a>
+        <a href="#process" class="btn btn--outline-light">See How We Work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EDITORIAL PHILOSOPHY -->
+  <section class="section philosophy-section" aria-labelledby="philosophy-heading">
+    <div class="container philosophy-grid reveal">
+      <div>
+        <p class="eyebrow">A.S. Nursery &amp; Landscapers</p>
+        <h2 id="philosophy-heading" class="section-title">
+          Calm, lasting gardens shaped around your home, soil, and sunlight.
+        </h2>
+      </div>
+      <div class="philosophy-copy">
+        <p class="lead-copy">
+          Great gardens do not happen by guesswork or need constant upkeep. They start with looking
+          closely at your space, checking afternoon sun, rain runoff, and soil quality before picking
+          a single stone or plant.
+        </p>
+        <p class="body-copy">
+          Bringing healthy nursery plants together with complete on-site garden building,{' '}
+          <strong>A.S. Nursery &amp; Landscapers</strong> helps homeowners, villas, and businesses
+          across Andhra Pradesh and Telangana get a finished outdoor space without managing separate
+          workers or plant suppliers.
+        </p>
+        <div class="philosophy-links">
+          <a href="/about/" class="text-link">About Our Team</a>
+          <a href="/services/" class="text-link">See All Services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TURNKEY 4-STAGE PROCESS -->
+  <TurnkeyProcess />
+
+  <!-- 4. SERVICES & VISUAL SHOWCASE -->
+  <section class="section section--cream" aria-labelledby="services-heading">
+    <div class="container">
+      <div class="section-head-split reveal">
+        <div>
+          <p class="eyebrow">Our Services</p>
+          <h2 id="services-heading" class="section-title">
+            Gardens, terraces, plants, watering systems, and ongoing care.
+          </h2>
+        </div>
+        <a href="/services/" class="text-link">Explore Full Services</a>
+      </div>
+
+      <div class="services-showcase-grid">
+        {
+          siteConfig.services.map((service) => (
+            <article class="service-visual-card reveal">
+              <a href={`/services/#${service.slug}`} class="media-frame service-card-media">
+                <Image
+                  src={service.image}
+                  alt={service.imageAlt}
+                  widths={[480, 760, 1100]}
+                  sizes="(max-width: 768px) 100vw, 48vw"
+                  loading="lazy"
+                />
+                <span class="concept-tag service-card-badge">{service.index}</span>
+              </a>
+
+              <div class="service-card-body">
+                <span class="service-ideal">{service.idealFor}</span>
+                <h3 class="card-title">{service.title}</h3>
+                <p class="body-copy">{service.shortSummary}</p>
+                <ul class="service-includes">
+                  {service.includes.slice(0, 3).map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <a href={`/services/#${service.slug}`} class="service-more">
+                  View service details &rarr;
+                </a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GENUINE REGIONAL EXPERTISE (ANDHRA PRADESH & TELANGANA) -->
+  <section class="section section--stone" aria-labelledby="regional-heading">
+    <div class="container">
+      <div class="section-head-split reveal">
+        <div>
+          <p class="eyebrow">Local Know-How</p>
+          <h2 id="regional-heading" class="section-title">
+            Planned around the soil and weather in Andhra Pradesh &amp; Telangana.
+          </h2>
+        </div>
+        <p class="body-copy regional-intro">
+          A breezy home near the coast in Visakhapatnam needs different plants and drainage than
+          rocky Hyderabad soil or sunny Rayalaseema yards. We match every garden to your exact area.
+        </p>
+      </div>
+
+      <div class="regional-grid">
+        {
+          siteConfig.regionalProfiles.map((profile) => (
+            <article class="regional-card reveal">
+              <h3 class="card-title">{profile.region}</h3>
+              <p class="regional-cities">{profile.citiesCovered}</p>
+              <dl class="regional-dl">
+                <div>
+                  <dt>Soil &amp; Weather</dt>
+                  <dd>{profile.soilAndClimate}</dd>
+                </div>
+                <div>
+                  <dt>How We Plan It</dt>
+                  <dd>{profile.landscapeApproach}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TURNKEY CTA BAND -->
+  <ContactCtaBand
+    eyebrow="Start Your Garden"
+    heading="Invite us over to measure your space & share a garden preview."
+    subcopy="Share your location in Andhra Pradesh or Telangana on WhatsApp. We visit, measure, show you how your garden will look, and give you a clear start-to-finish quote."
+  />
+</BaseLayout>
+
+<style>
+  /* Hero: Fits cleanly to screen */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    max-height: 960px;
+    display: flex;
+    align-items: stretch;
+    padding-top: clamp(6.75rem, 13vh, 9rem);
+    padding-bottom: clamp(2.25rem, 5vw, 4.25rem);
+    background-color: var(--bg-forest-deep);
+    color: var(--ink-ivory);
+    overflow: hidden;
+  }
+
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 45%;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(13, 24, 18, 0.76) 0%,
+      rgba(13, 24, 18, 0.56) 36%,
+      rgba(13, 24, 18, 0.18) 58%,
+      rgba(13, 24, 18, 0.45) 78%,
+      rgba(13, 24, 18, 0.84) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+
+  .hero-top-block {
+    max-width: 46rem;
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent-brass-light);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 5.6vw, 4.85rem);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    color: var(--ink-ivory);
+  }
+
+  .hero-lead {
+    margin: 1.25rem 0 0;
+    max-width: 52ch;
+    font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+    line-height: 1.68;
+    color: rgba(245, 242, 235, 0.94);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 11rem;
+  }
+
+  /* Philosophy */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .philosophy-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .philosophy-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .section-head-split {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  }
+
+  /* Visual Services Grid */
+  .services-showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem 2rem;
+  }
+
+  .service-visual-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .service-card-media {
+    display: block;
+    aspect-ratio: 16 / 10;
+    border-radius: 0;
+  }
+
+  .service-card-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .service-card-body {
+    padding: 1.65rem 1.75rem 1.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .service-ideal {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+  }
+
+  .service-includes {
+    margin: 0.2rem 0 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--ink-body);
+  }
+
+  .service-more {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+  }
+
+  .service-more:hover {
+    color: var(--accent-terracotta);
+  }
+
+  /* Regional */
+  .regional-intro {
+    max-width: 44ch;
+  }
+
+  .regional-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .regional-card {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    padding: 2rem 1.75rem;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .regional-cities {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-terracotta);
+    letter-spacing: 0.02em;
+  }
+
+  .regional-dl {
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .regional-dl dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .regional-dl dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-body);
+  }
+
+  @media (min-width: 720px) {
+    .services-showcase-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hero-actions {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+    }
+
+    .hero-actions .btn {
+      flex: 0 0 auto;
+    }
+
+    .philosophy-grid {
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 4rem;
+    }
+
+    .section-head-split {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .regional-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

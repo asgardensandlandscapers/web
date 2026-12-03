@@ -1,0 +1,969 @@
+---
+import { Image } from 'astro:assets';
+import TurnkeyCharacters from '@/components/TurnkeyCharacters.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<section id="process" class="section section--stone turnkey-section" aria-labelledby="process-heading">
+  <div class="container">
+    <div class="process-header reveal">
+      <div>
+        <p class="eyebrow">How We Work</p>
+        <h2 id="process-heading" class="section-title">
+          From first visit to finished garden.{' '}
+          <span class="italic-accent">You do not need to do anything.</span>
+        </h2>
+      </div>
+      <p class="lead-copy process-intro">
+        Most gardens get delayed when you have to chase separate masons, plumbers, soil
+        suppliers, and plant shops. We visit, measure, design, quote, and handle all the work from
+        start to finish under one team.
+      </p>
+    </div>
+
+    <!-- MOBILE OVERLAPPING SCROLLYTELLING STAGE (< 960px) -->
+    <div class="mobile-scrolly-runway" data-mobile-runway>
+      <div class="mobile-overlap-viewport">
+        <div class="mobile-overlap-card">
+          <TurnkeyCharacters />
+          <div class="overlap-scrim" aria-hidden="true"></div>
+
+          <div class="overlap-foreground">
+            <div class="overlap-controls">
+              <div class="overlap-meta">
+                <span class="stage-step-label" data-mobile-step-label>Step 01</span>
+                <span class="stage-step-total">of 0{siteConfig.turnkeyProcess.length}</span>
+              </div>
+
+              <div class="overlap-pills" role="group" aria-label="Jump to step">
+                {
+                  siteConfig.turnkeyProcess.map((stage, index) => (
+                    <button
+                      type="button"
+                      class={`overlap-pill ${index === 0 ? 'is-active' : ''}`}
+                      data-mobile-pill={index}
+                      aria-label={`Step ${stage.step}: ${stage.title}`}
+                      aria-current={index === 0 ? 'step' : 'false'}
+                    >
+                      {stage.step}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div class="stage-progress-track overlap-progress" aria-hidden="true">
+              <div class="stage-progress-fill" data-mobile-progress-fill></div>
+            </div>
+
+            <div class="overlap-slides" aria-live="polite" aria-atomic="true">
+              {
+                siteConfig.turnkeyProcess.map((stage, index) => (
+                  <article
+                    class={`overlap-slide ${index === 0 ? 'is-active' : ''}`}
+                    data-mobile-slide={index}
+                    aria-hidden={index === 0 ? 'false' : 'true'}
+                  >
+                    <h3 class="overlap-title">{stage.title}</h3>
+                    <p class="overlap-sub">{stage.subtitle}</p>
+                    <p class="overlap-desc">{stage.description}</p>
+                    <div class="overlap-footer">
+                      <p class="overlap-deliverable">
+                        <strong>What you get:</strong> {stage.deliverable}
+                      </p>
+                      {index === siteConfig.turnkeyProcess.length - 1 && (
+                        <a
+                          href={siteConfig.contact.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="btn btn--primary overlap-wa-btn"
+                        >
+                          Book Site Visit on WhatsApp &nearr;
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESKTOP SCROLL-DRIVEN TIMELINE (>= 960px) -->
+    <div class="process-layout" data-process-journey>
+      <div class="process-visual">
+        <div class="media-frame process-image-frame">
+          <Image
+            src={siteConfig.images.designAtelier}
+            alt="Garden layout plan on paper next to a brass ruler, stone samples, and fresh plant cuttings"
+            widths={[480, 760, 1080]}
+            sizes="44vw"
+            loading="lazy"
+          />
+          <span class="concept-tag process-tag">Site Plan &amp; Material Sample</span>
+        </div>
+
+        <div class="stage-indicator" aria-live="polite" aria-atomic="true">
+          <div class="stage-indicator-top">
+            <div class="stage-counter">
+              <span class="stage-step-label" data-stage-step>Step 01</span>
+              <span class="stage-step-total">of 0{siteConfig.turnkeyProcess.length}</span>
+            </div>
+            <span class="stage-percent" data-stage-percent>25%</span>
+          </div>
+
+          <h3 class="stage-active-title" data-stage-title>
+            {siteConfig.turnkeyProcess[0]?.title}
+          </h3>
+          <p class="stage-active-sub" data-stage-sub>
+            {siteConfig.turnkeyProcess[0]?.subtitle}
+          </p>
+
+          <div
+            class="stage-progress-track"
+            role="progressbar"
+            aria-label="Garden process progress"
+            aria-valuemin="25"
+            aria-valuemax="100"
+            aria-valuenow="25"
+            data-stage-progressbar
+          >
+            <div class="stage-progress-fill" data-stage-progress-fill></div>
+          </div>
+
+          <nav class="stage-jump-nav" aria-label="Jump to process step">
+            {
+              siteConfig.turnkeyProcess.map((stage, index) => (
+                <button
+                  type="button"
+                  class={`stage-jump-btn ${index === 0 ? 'is-active' : ''}`}
+                  data-jump-step={index}
+                  aria-label={`Jump to Step ${stage.step}: ${stage.title}`}
+                  aria-current={index === 0 ? 'step' : 'false'}
+                >
+                  {stage.step}
+                </button>
+              ))
+            }
+          </nav>
+        </div>
+      </div>
+
+      <div class="process-steps" data-process-steps>
+        <div class="process-track" data-process-track aria-hidden="true">
+          <div class="process-track-bg"></div>
+          <div class="process-track-fill" data-track-fill></div>
+        </div>
+
+        {
+          siteConfig.turnkeyProcess.map((stage, index) => (
+            <article
+              id={`process-step-${stage.step}`}
+              class={`process-card ${index === 0 ? 'is-active' : ''}`}
+              data-process-card={index}
+              data-step-num={stage.step}
+              data-step-title={stage.title}
+              data-step-sub={stage.subtitle}
+            >
+              <span class="process-node" data-process-node aria-hidden="true">
+                <span class="process-node-core" />
+              </span>
+
+              <div class="process-card-inner">
+                <div class="process-card-top">
+                  <span class="process-step-num">{stage.step}</span>
+                  <span class="process-step-kicker">Step {stage.step}</span>
+                </div>
+                <h3 class="process-step-title">{stage.title}</h3>
+                <p class="process-step-sub">{stage.subtitle}</p>
+                <p class="process-desc">{stage.description}</p>
+                <p class="process-deliverable">
+                  <strong>What you get:</strong> {stage.deliverable}
+                </p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .turnkey-section {
+    overflow-x: clip;
+  }
+
+  .process-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .process-intro {
+    max-width: 48ch;
+  }
+
+  .stage-step-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+  }
+
+  .stage-step-total {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .stage-progress-track {
+    position: relative;
+    height: 3.5px;
+    width: 100%;
+    background-color: rgba(20, 36, 28, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .stage-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--accent-terracotta), var(--bg-forest));
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    will-change: transform;
+    transition: transform 0.35s var(--ease-editorial);
+  }
+
+  /* ========================================================================
+     MOBILE CENTERED OVERLAPPING SCROLLYTELLING (< 960px)
+     ======================================================================== */
+  .mobile-scrolly-runway {
+    position: relative;
+    height: 260svh;
+  }
+
+  .mobile-overlap-viewport {
+    position: sticky;
+    top: 4.75rem;
+    height: calc(100svh - 4.75rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-block: 0.75rem;
+  }
+
+  .mobile-overlap-card {
+    position: relative;
+    width: 100%;
+    height: min(100%, 640px);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    box-shadow: 0 22px 46px -22px rgba(20, 36, 28, 0.28);
+    background-color: var(--bg-cream);
+  }
+
+  .overlap-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(245, 242, 235, 0) 38%,
+      rgba(250, 248, 243, 0.72) 50%,
+      rgba(250, 248, 243, 0.98) 58%
+    );
+  }
+
+  .overlap-foreground {
+    position: relative;
+    z-index: 2;
+    padding: 1.05rem 1.15rem 1.25rem;
+    background-color: rgba(250, 248, 243, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(20, 36, 28, 0.12);
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .overlap-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .overlap-meta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .overlap-pills {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .overlap-pill {
+    min-width: 36px;
+    min-height: 36px;
+    padding: 0 0.45rem;
+    border: 1px solid var(--line-dark);
+    border-radius: 2px;
+    background-color: var(--bg-ivory);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .overlap-pill.is-active {
+    background-color: var(--bg-forest);
+    border-color: var(--bg-forest);
+    color: var(--ink-ivory);
+  }
+
+  .overlap-slides {
+    position: relative;
+    display: grid;
+  }
+
+  .overlap-slide {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition:
+      opacity 0.24s var(--ease-editorial),
+      transform 0.3s var(--ease-editorial);
+  }
+
+  .overlap-slide.is-active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .overlap-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.42rem, 5vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--ink-primary);
+  }
+
+  .overlap-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--accent-terracotta);
+  }
+
+  .overlap-desc {
+    margin: 0.15rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--ink-body);
+  }
+
+  .overlap-footer {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .overlap-deliverable {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+
+  .overlap-deliverable strong {
+    color: var(--accent-terracotta);
+  }
+
+  .overlap-wa-btn {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  .process-layout {
+    display: none;
+  }
+
+  /* ========================================================================
+     DESKTOP SCROLL-DRIVEN TIMELINE (>= 960px)
+     ======================================================================== */
+  @media (min-width: 960px) {
+    .mobile-scrolly-runway {
+      display: none;
+    }
+
+    .process-header {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .process-layout {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: clamp(2.5rem, 4.5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .process-visual {
+      position: sticky;
+      top: 6.5rem;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .process-image-frame {
+      aspect-ratio: 4 / 3;
+    }
+
+    .process-tag {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+    }
+
+    .stage-indicator {
+      padding: 1.4rem 1.5rem;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--line-dark);
+      border-left: 3px solid var(--accent-terracotta);
+      border-radius: var(--radius-sm);
+      display: grid;
+      gap: 0.65rem;
+      box-shadow: 0 10px 30px -18px rgba(20, 36, 28, 0.16);
+    }
+
+    .stage-indicator-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .stage-counter {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+
+    .stage-percent {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--bg-forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-active-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--ink-primary);
+    }
+
+    .stage-active-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .stage-jump-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      padding-top: 0.35rem;
+    }
+
+    .stage-jump-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.4rem;
+      border: 1px solid var(--line-dark);
+      border-radius: 2px;
+      background-color: var(--bg-ivory);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition:
+        background-color 0.28s var(--ease-editorial),
+        color 0.28s var(--ease-editorial),
+        border-color 0.28s var(--ease-editorial),
+        transform 0.28s var(--ease-editorial);
+    }
+
+    .stage-jump-btn:hover {
+      border-color: var(--bg-forest);
+      color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .stage-jump-btn.is-active {
+      background-color: var(--bg-forest);
+      border-color: var(--bg-forest);
+      color: var(--ink-ivory);
+    }
+
+    .process-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(2.25rem, 4.5vw, 3.75rem);
+      padding-left: 3.15rem;
+    }
+
+    .process-track {
+      position: absolute;
+      left: 0.75rem;
+      top: 2.25rem;
+      bottom: 6rem;
+      width: 2px;
+      pointer-events: none;
+    }
+
+    .process-track-bg,
+    .process-track-fill {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+    }
+
+    .process-track-bg {
+      background-color: var(--line-dark-strong);
+    }
+
+    .process-track-fill {
+      background: linear-gradient(180deg, var(--accent-terracotta) 0%, var(--bg-forest) 100%);
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+
+    .process-card {
+      position: relative;
+      scroll-margin-top: 7rem;
+      background-color: rgba(250, 248, 243, 0.78);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--radius-sm);
+      padding: 2.25rem;
+      transition:
+        opacity 0.55s var(--ease-editorial),
+        transform 0.55s var(--ease-editorial),
+        background-color 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+    }
+
+    :global(.js-enabled) .process-card {
+      opacity: 0.6;
+      transform: translateY(8px);
+    }
+
+    :global(.js-enabled) .process-card.is-active,
+    .process-card.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      background-color: var(--bg-cream);
+      border-color: rgba(158, 90, 62, 0.48);
+      box-shadow: 0 18px 40px -22px rgba(20, 36, 28, 0.22);
+    }
+
+    .process-node {
+      position: absolute;
+      left: -3.15rem;
+      top: 2rem;
+      width: 1.625rem;
+      height: 1.625rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .process-node-core {
+      width: 0.72rem;
+      height: 0.72rem;
+      border-radius: 50%;
+      background-color: var(--bg-stone);
+      border: 2px solid var(--ink-muted);
+      transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        transform 0.35s var(--ease-editorial),
+        box-shadow 0.35s ease;
+    }
+
+    .process-card.is-passed .process-node-core {
+      background-color: var(--bg-forest);
+      border-color: var(--bg-forest);
+    }
+
+    .process-card.is-active .process-node-core {
+      background-color: var(--accent-terracotta);
+      border-color: var(--bg-cream);
+      transform: scale(1.25);
+      box-shadow: 0 0 0 3px rgba(158, 90, 62, 0.25);
+    }
+
+    .process-card.is-active .process-node::after {
+      content: '';
+      position: absolute;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-terracotta);
+      animation: node-pulse 2.2s var(--ease-editorial) infinite;
+      pointer-events: none;
+    }
+
+    .process-card-inner {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .process-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .process-step-num {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ink-muted);
+      transition: color 0.35s ease;
+    }
+
+    .process-card.is-active .process-step-num {
+      color: var(--accent-terracotta);
+    }
+
+    .process-step-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .process-card.is-active .process-step-kicker {
+      color: var(--bg-forest);
+    }
+
+    .process-step-title {
+      margin: 0.1rem 0 0;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--ink-primary);
+    }
+
+    .process-step-sub {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent-terracotta);
+    }
+
+    .process-desc {
+      margin: 0.35rem 0 0;
+      font-size: 0.97rem;
+      line-height: 1.68;
+      color: var(--ink-body);
+    }
+
+    .process-deliverable {
+      margin: 0.5rem 0 0;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line-dark);
+      font-size: 0.86rem;
+      color: var(--ink-primary);
+    }
+
+    .process-deliverable strong {
+      color: var(--accent-terracotta);
+      font-weight: 600;
+    }
+  }
+
+  @keyframes node-pulse {
+    0% {
+      transform: scale(0.75);
+      opacity: 0.75;
+    }
+    75%,
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js-enabled) .process-card,
+    .process-card,
+    .overlap-slide,
+    .stage-progress-fill,
+    .process-node-core,
+    .process-step-num,
+    .stage-jump-btn {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .overlap-slide:not(.is-active) {
+      opacity: 0;
+    }
+
+    .process-card.is-active .process-node::after {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const sections = document.querySelectorAll<HTMLElement>('.turnkey-section');
+
+  sections.forEach((section) => {
+    const desktopQuery = window.matchMedia('(min-width: 960px)');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
+
+    // --- MOBILE OVERLAPPING SCROLLYTELLING CONTROLLER (< 960px) ---
+    const runway = section.querySelector<HTMLElement>('[data-mobile-runway]');
+    const charStage = section.querySelector<HTMLElement>('[data-character-stage]');
+    const scenes = Array.from(section.querySelectorAll<HTMLElement>('[data-scene]'));
+    const mobileSlides = Array.from(section.querySelectorAll<HTMLElement>('[data-mobile-slide]'));
+    const mobilePills = Array.from(section.querySelectorAll<HTMLButtonElement>('[data-mobile-pill]'));
+    const mobileStepLabel = section.querySelector<HTMLElement>('[data-mobile-step-label]');
+    const mobileProgressFill = section.querySelector<HTMLElement>('[data-mobile-progress-fill]');
+
+    let currentMobileIdx = 0;
+
+    const setMobileStep = (idx: number, force = false) => {
+      const targetIdx = clamp(idx, 0, mobileSlides.length - 1);
+      if (!force && targetIdx === currentMobileIdx) return;
+      currentMobileIdx = targetIdx;
+
+      scenes.forEach((scene, i) => scene.classList.toggle('is-active', i === targetIdx));
+      mobileSlides.forEach((slide, i) => {
+        const active = i === targetIdx;
+        slide.classList.toggle('is-active', active);
+        slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      });
+      mobilePills.forEach((pill, i) => {
+        const active = i === targetIdx;
+        pill.classList.toggle('is-active', active);
+        pill.setAttribute('aria-current', active ? 'step' : 'false');
+      });
+
+      if (charStage) charStage.dataset.activeStep = String(targetIdx);
+      if (mobileStepLabel) mobileStepLabel.textContent = `Step 0${targetIdx + 1}`;
+    };
+
+    const updateMobileScrolly = () => {
+      if (!runway || desktopQuery.matches) return;
+      const rect = runway.getBoundingClientRect();
+      const stickyViewport = runway.querySelector<HTMLElement>('.mobile-overlap-viewport');
+      const stickyHeight = stickyViewport?.offsetHeight || window.innerHeight - 76;
+      const scrollableDistance = Math.max(1, runway.offsetHeight - stickyHeight);
+      const passed = clamp(-rect.top + 76, 0, scrollableDistance);
+      const ratio = clamp(passed / scrollableDistance, 0, 1);
+
+      const stepIdx = clamp(Math.floor(ratio * mobileSlides.length * 0.999), 0, mobileSlides.length - 1);
+      setMobileStep(stepIdx);
+
+      if (mobileProgressFill) {
+        const barScale = clamp(0.25 + ratio * 0.75, 0.25, 1);
+        mobileProgressFill.style.transform = `scaleX(${barScale})`;
+      }
+    };
+
+    mobilePills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        if (!runway) return;
+        const idx = Number(pill.dataset.mobilePill);
+        const stickyViewport = runway.querySelector<HTMLElement>('.mobile-overlap-viewport');
+        const stickyHeight = stickyViewport?.offsetHeight || window.innerHeight - 76;
+        const scrollableDistance = Math.max(1, runway.offsetHeight - stickyHeight);
+        const runwayTopDoc = runway.getBoundingClientRect().top + window.scrollY;
+        const targetScroll = runwayTopDoc - 76 + (idx / Math.max(1, mobileSlides.length - 1)) * scrollableDistance;
+
+        setMobileStep(idx, true);
+        if (mobileProgressFill) {
+          mobileProgressFill.style.transform = `scaleX(${0.25 + (idx / Math.max(1, mobileSlides.length - 1)) * 0.75})`;
+        }
+        window.scrollTo({
+          top: Math.max(0, targetScroll),
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+        });
+      });
+    });
+
+    // --- DESKTOP SCROLL-DRIVEN TIMELINE CONTROLLER (>= 960px) ---
+    const journey = section.querySelector<HTMLElement>('[data-process-journey]');
+    const stepsContainer = journey?.querySelector<HTMLElement>('[data-process-steps]');
+    const trackEl = journey?.querySelector<HTMLElement>('[data-process-track]');
+    const trackFillEl = journey?.querySelector<HTMLElement>('[data-track-fill]');
+    const cards = journey ? Array.from(journey.querySelectorAll<HTMLElement>('[data-process-card]')) : [];
+    const nodes = cards.map((card) => card.querySelector<HTMLElement>('[data-process-node]'));
+    const jumpBtns = journey ? Array.from(journey.querySelectorAll<HTMLButtonElement>('[data-jump-step]')) : [];
+
+    const stepLabelEl = journey?.querySelector<HTMLElement>('[data-stage-step]');
+    const percentEl = journey?.querySelector<HTMLElement>('[data-stage-percent]');
+    const titleEl = journey?.querySelector<HTMLElement>('[data-stage-title]');
+    const subEl = journey?.querySelector<HTMLElement>('[data-stage-sub]');
+    const progressBarEl = journey?.querySelector<HTMLElement>('[data-stage-progressbar]');
+    const progressFillEl = journey?.querySelector<HTMLElement>('[data-stage-progress-fill]');
+
+    let currentDesktopIdx = -1;
+    let rafId = 0;
+
+    const alignTrack = () => {
+      if (!stepsContainer || !trackEl || !nodes[0] || !nodes[nodes.length - 1]) return;
+      const stepsRect = stepsContainer.getBoundingClientRect();
+      const firstRect = nodes[0].getBoundingClientRect();
+      const lastRect = nodes[nodes.length - 1].getBoundingClientRect();
+      const startY = firstRect.top + firstRect.height / 2 - stepsRect.top;
+      const endY = lastRect.top + lastRect.height / 2 - stepsRect.top;
+
+      if (endY > startY) {
+        trackEl.style.top = `${startY}px`;
+        trackEl.style.bottom = 'auto';
+        trackEl.style.height = `${endY - startY}px`;
+      }
+    };
+
+    const setDesktopStage = (activeIndex: number) => {
+      if (activeIndex === currentDesktopIdx) return;
+      currentDesktopIdx = activeIndex;
+
+      cards.forEach((card, idx) => {
+        card.classList.toggle('is-active', idx === activeIndex);
+        card.classList.toggle('is-passed', idx < activeIndex);
+      });
+
+      jumpBtns.forEach((btn, idx) => {
+        const isCurrent = idx === activeIndex;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-current', isCurrent ? 'step' : 'false');
+      });
+
+      const activeCard = cards[activeIndex];
+      if (activeCard) {
+        if (stepLabelEl) stepLabelEl.textContent = `Step ${activeCard.dataset.stepNum || `0${activeIndex + 1}`}`;
+        if (titleEl) titleEl.textContent = activeCard.dataset.stepTitle || '';
+        if (subEl) subEl.textContent = activeCard.dataset.stepSub || '';
+      }
+    };
+
+    const updateDesktopScrolly = () => {
+      if (!desktopQuery.matches || cards.length === 0) return;
+      alignTrack();
+
+      const focusLine = window.innerHeight * 0.48;
+      const firstNode = nodes[0];
+      const lastNode = nodes[nodes.length - 1];
+
+      let closestIndex = 0;
+      let closestDist = Infinity;
+
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const anchor = rect.top + Math.min(rect.height * 0.42, 120);
+        const dist = Math.abs(anchor - focusLine);
+        if (dist < closestDist) {
+          closestDist = dist;
+          closestIndex = idx;
+        }
+      });
+
+      let scrollRatio = 0;
+      if (firstNode && lastNode) {
+        const firstCenter = firstNode.getBoundingClientRect().top + firstNode.offsetHeight / 2;
+        const lastCenter = lastNode.getBoundingClientRect().top + lastNode.offsetHeight / 2;
+        const span = Math.max(1, lastCenter - firstCenter);
+        scrollRatio = clamp((focusLine - firstCenter) / span, 0, 1);
+
+        if (cards[cards.length - 1].getBoundingClientRect().bottom <= window.innerHeight * 0.72) {
+          scrollRatio = 1;
+          closestIndex = cards.length - 1;
+        }
+      }
+
+      setDesktopStage(closestIndex);
+      if (trackFillEl) trackFillEl.style.transform = `scaleY(${scrollRatio})`;
+
+      const barScale = clamp(0.25 + scrollRatio * 0.75, 0.25, 1);
+      const pct = Math.round(barScale * 100);
+      if (progressFillEl) progressFillEl.style.transform = `scaleX(${barScale})`;
+      if (percentEl) percentEl.textContent = `${pct}%`;
+      if (progressBarEl) progressBarEl.setAttribute('aria-valuenow', String(pct));
+    };
+
+    jumpBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = cards[Number(btn.dataset.jumpStep)];
+        target?.scrollIntoView({
+          behavior: reducedMotionQuery.matches ? 'auto' : 'smooth',
+          block: 'center',
+        });
+      });
+    });
+
+    const onFrame = () => {
+      rafId = 0;
+      if (desktopQuery.matches) {
+        updateDesktopScrolly();
+      } else {
+        updateMobileScrolly();
+      }
+    };
+
+    const requestUpdate = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(onFrame);
+    };
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate, { passive: true });
+    desktopQuery.addEventListener('change', requestUpdate);
+
+    setMobileStep(0, true);
+    requestUpdate();
+  });
+</script>

@@ -1,0 +1,248 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { siteConfig } from '@/data/site';
+---
+
+<BaseLayout
+  title="Contact & Site Visit | A.S. Nursery & Landscapers"
+  description="Call +91 77025 99102 or message A.S. Nursery & Landscapers on WhatsApp to book an on-site garden measurement anywhere in Andhra Pradesh or Telangana."
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact/' },
+  ]}
+  pageType="ContactPage"
+>
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Contact</span>
+      </nav>
+      <p class="eyebrow">Site Visit &amp; Consultation</p>
+      <h1 class="display-title">
+        Start with an <span class="italic-accent">on-site visit.</span>
+      </h1>
+      <p class="lead-copy" style="max-width: 54ch; margin-top: 1.25rem;">
+        Message us on WhatsApp or call us with your location in Andhra Pradesh or Telangana. We
+        visit, measure your space, show you a visual garden design with a clear quote, and handle
+        everything start to finish once agreed.
+      </p>
+    </div>
+  </section>
+
+  <section class="section contact-section">
+    <div class="container contact-grid">
+      <div class="contact-details reveal">
+        <div class="contact-card">
+          <p class="eyebrow">Direct Contact</p>
+          <h2 class="section-title" style="font-size: clamp(1.75rem, 2.5vw, 2.3rem);">
+            A.S. Nursery &amp; Landscapers
+          </h2>
+
+          <dl class="contact-dl">
+            <div>
+              <dt>Phone / Call</dt>
+              <dd>
+                <a href={siteConfig.contact.phoneHref}>{siteConfig.contact.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>Home Base</dt>
+              <dd>{siteConfig.contact.nurseryAddress}</dd>
+            </div>
+            <div>
+              <dt>Service Area</dt>
+              <dd>{siteConfig.contact.serviceRadiusNote}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="whatsapp-panel">
+          <p class="eyebrow">Direct Consultation</p>
+          <h2 class="section-title" style="font-size: clamp(1.85rem, 3vw, 2.5rem);">
+            Book your site visit on WhatsApp
+          </h2>
+          <p class="lead-copy" style="margin-top: 0.85rem;">
+            Skip long forms. Message our team directly on WhatsApp to arrange an on-site visit and
+            measurement anywhere in Andhra Pradesh or Telangana.
+          </p>
+
+          <div class="wa-checklist-wrap">
+            <h3 class="wa-checklist-heading">What to message us</h3>
+            <ol class="wa-checklist">
+              <li>
+                <strong>Your city or area</strong>
+                <span>Where your property is located in Andhra Pradesh or Telangana.</span>
+              </li>
+              <li>
+                <strong>What you need</strong>
+                <span>Home or terrace garden, plants supply, drip irrigation, or maintenance.</span>
+              </li>
+              <li>
+                <strong>A convenient day to visit</strong>
+                <span>When our team can come by to look at the space and take measurements.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="wa-actions">
+            <a
+              href={siteConfig.contact.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--primary wa-primary-btn"
+            >
+              Chat on WhatsApp Now &rarr;
+            </a>
+            <p class="wa-reassurance">
+              Step 1: On-site measurement &middot; Step 2: Visual preview &amp; quote &middot; Step 3: Complete start-to-finish work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .contact-card {
+    padding: 2rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-sm);
+  }
+
+  .contact-dl {
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1.15rem;
+    border-top: 1px solid var(--line-dark);
+    padding-top: 1.25rem;
+  }
+
+  .contact-dl dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-dl dd {
+    margin: 0;
+    font-size: 0.98rem;
+    color: var(--ink-primary);
+  }
+
+  .contact-dl a {
+    font-weight: 600;
+  }
+
+  .contact-dl a:hover {
+    color: var(--accent-terracotta);
+    text-decoration: underline;
+  }
+
+  .whatsapp-panel {
+    background-color: var(--bg-cream);
+    border: 1px solid var(--line-dark);
+    border-top: 3px solid var(--bg-forest);
+    border-radius: var(--radius-sm);
+    padding: clamp(1.75rem, 4vw, 3rem);
+    display: grid;
+  }
+
+  .wa-checklist-wrap {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .wa-checklist-heading {
+    margin: 0 0 1rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+  }
+
+  .wa-checklist {
+    list-style: none;
+    counter-reset: wa-step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .wa-checklist li {
+    counter-increment: wa-step;
+    display: grid;
+    grid-template-columns: 2.1rem 1fr;
+    column-gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--bg-ivory);
+    border: 1px solid var(--line-dark);
+    border-radius: 2px;
+  }
+
+  .wa-checklist li::before {
+    content: '0' counter(wa-step);
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--accent-terracotta);
+    padding-top: 0.15rem;
+  }
+
+  .wa-checklist li strong {
+    font-size: 0.95rem;
+    color: var(--ink-primary);
+  }
+
+  .wa-checklist li span {
+    grid-column: 2;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    color: var(--ink-body);
+    margin-top: 0.15rem;
+  }
+
+  .wa-actions {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .wa-primary-btn {
+    padding: 1.05rem 2.1rem;
+    font-size: 0.95rem;
+  }
+
+  .wa-reassurance {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 960px) {
+    .contact-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+  }
+</style>
