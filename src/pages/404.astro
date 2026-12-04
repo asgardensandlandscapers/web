@@ -6,6 +6,7 @@ import { siteConfig } from '@/data/site';
 <BaseLayout
   title="Page Not Found | A.S. Nursery & Landscapers"
   description="The page you asked for could not be found. Return to A.S. Nursery & Landscapers."
+  noindex={true}
 >
   <section class="page-hero" style="min-height: calc(100svh - 12rem); display: flex; align-items: center;">
     <div class="container container--narrow">
@@ -17,6 +18,7 @@ import { siteConfig } from '@/data/site';
       </p>
       <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;">
         <a href="/" class="btn btn--primary">Go Back Home</a>
+        <a href="/services/" class="btn btn--outline-dark">View Services</a>
         <a
           href={siteConfig.contact.whatsappUrl}
           target="_blank"

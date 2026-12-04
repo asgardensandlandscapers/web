@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { siteConfig } from '@/data/site';
 
 export interface BreadcrumbItem {
@@ -10,33 +12,61 @@ export interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
-  ogImage?: string;
+  ogImage?: ImageMetadata;
+  ogImageAlt?: string;
   breadcrumbs?: BreadcrumbItem[];
   faqSchema?: boolean;
-  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'Service';
+  noindex?: boolean;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
 }
 
 const {
   title,
   description = siteConfig.metaDefaultDescription,
   canonicalPath = Astro.url.pathname,
-  ogImage,
+  ogImage = siteConfig.images.heroCourtyard,
+  ogImageAlt = 'A.S. Nursery & Landscapers contemporary courtyard garden with Plumeria trees and stone path',
   breadcrumbs = [],
   faqSchema = false,
+  noindex = false,
   pageType = 'WebPage',
 } = Astro.props;
 
-const siteBase = Astro.site?.toString().replace(/\/$/, '') ?? 'https://asnurserylandscapers.example';
+const siteBase =
+  Astro.site?.toString().replace(/\/$/, '') ?? 'https://asnurseryandlandscapers.netlify.app';
 const canonicalUrl = `${siteBase}${canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`}`;
-const resolvedOgImage = ogImage
-  ? ogImage.startsWith('http')
-    ? ogImage
-    : `${siteBase}${ogImage}`
-  : `${siteBase}${siteConfig.images.heroCourtyard.src}`;
+
+const optimizedOg = await getImage({
+  src: ogImage,
+  width: 1200,
+  format: 'jpg',
+});
+const resolvedOgImage = `${siteBase}${optimizedOg.src}`;
+const ogWidth = optimizedOg.attributes.width ?? 1200;
+const ogHeight = optimizedOg.attributes.height ?? 670;
+
+const areaServedEntities = [
+  {
+    '@type': 'State',
+    name: 'Andhra Pradesh',
+    containedInPlace: { '@type': 'Country', name: 'India' },
+  },
+  {
+    '@type': 'State',
+    name: 'Telangana',
+    containedInPlace: { '@type': 'Country', name: 'India' },
+  },
+  ...['Kadiam', 'Rajahmundry', 'Hyderabad', 'Vijayawada', 'Visakhapatnam', 'Guntur', 'Tirupati', 'Warangal'].map(
+    (city) => ({
+      '@type': 'City',
+      name: city,
+    })
+  ),
+];
 
 const graph: Record<string, unknown>[] = [
   {
-    '@type': 'LocalBusiness',
+    '@type': ['HomeAndConstructionBusiness', 'GardenStore'],
     '@id': `${siteBase}/#organization`,
     name: siteConfig.brandName,
     description: siteConfig.metaDefaultDescription,
@@ -45,29 +75,18 @@ const graph: Record<string, unknown>[] = [
     telephone: '+91-77025-99102',
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Kadiam, Rajahmundry',
+      addressLocality: 'Kadiam',
       addressRegion: 'Andhra Pradesh',
       addressCountry: 'IN',
     },
-    areaServed: [
-      {
-        '@type': 'State',
-        name: 'Andhra Pradesh',
-        containedInPlace: { '@type': 'Country', name: 'India' },
-      },
-      {
-        '@type': 'State',
-        name: 'Telangana',
-        containedInPlace: { '@type': 'Country', name: 'India' },
-      },
-    ],
+    areaServed: areaServedEntities,
     knowsAbout: [
-      'Landscape Architecture',
-      'Residential Garden Design',
+      'Garden & Terrace Landscaping',
       'Plant Nursery Supply',
-      'Terrace and Courtyard Gardens',
+      'Kadiam Ornamental Trees & Palms',
+      'Drip Irrigation & Sprinkler Systems',
+      'Garden Maintenance & Lawn Care',
       'Turnkey Landscape Execution',
-      'Drip Irrigation and Lawn Turfing',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -78,6 +97,9 @@ const graph: Record<string, unknown>[] = [
           '@type': 'Service',
           name: service.title,
           description: service.shortSummary,
+          url: `${siteBase}/services/#${service.slug}`,
+          provider: { '@id': `${siteBase}/#organization` },
+          areaServed: ['Andhra Pradesh', 'Telangana'],
         },
       })),
     },
@@ -90,7 +112,10 @@ const graph: Record<string, unknown>[] = [
     inLanguage: 'en-IN',
     publisher: { '@id': `${siteBase}/#organization` },
   },
-  {
+];
+
+if (!noindex) {
+  graph.push({
     '@type': pageType,
     '@id': `${canonicalUrl}#webpage`,
     url: canonicalUrl,
@@ -99,10 +124,10 @@ const graph: Record<string, unknown>[] = [
     isPartOf: { '@id': `${siteBase}/#website` },
     about: { '@id': `${siteBase}/#organization` },
     inLanguage: 'en-IN',
-  },
-];
+  });
+}
 
-if (breadcrumbs.length > 0) {
+if (!noindex && breadcrumbs.length > 0) {
   graph.push({
     '@type': 'BreadcrumbList',
     itemListElement: breadcrumbs.map((crumb, idx) => ({
@@ -114,7 +139,7 @@ if (breadcrumbs.length > 0) {
   });
 }
 
-if (faqSchema) {
+if (!noindex && faqSchema) {
   graph.push({
     '@type': 'FAQPage',
     mainEntity: siteConfig.faqs.map((faq) => ({
@@ -138,8 +163,12 @@ const structuredData = {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href={canonicalUrl} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+{!noindex && <link rel="canonical" href={canonicalUrl} />}
+<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="theme-color" content="#14241C" />
 
@@ -149,14 +178,19 @@ const structuredData = {
 <meta property="og:site_name" content={siteConfig.brandName} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalUrl} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
 <meta property="og:image" content={resolvedOgImage} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content={String(ogWidth)} />
+<meta property="og:image:height" content={String(ogHeight)} />
+<meta property="og:image:alt" content={ogImageAlt} />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={resolvedOgImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
 
 <!-- Editorial Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -7,21 +7,24 @@ import { siteConfig } from '@/data/site';
 ---
 
 <BaseLayout
-  title="Garden, Terrace, Plants, Irrigation & Maintenance Services | A.S. Nursery & Landscapers"
-  description="Garden and terrace landscaping, healthy plants supply, drip irrigation systems, and garden maintenance across Andhra Pradesh & Telangana. Measured, designed, and built start to finish."
+  title="Landscaping & Nursery Services | A.S. Nursery & Landscapers"
+  description="Explore our 4 services: villa & terrace gardens, Kadiam plant & lawn supply, drip irrigation & sprinklers, and ongoing garden care across AP & Telangana."
+  ogImage={siteConfig.images.villaGarden}
+  ogImageAlt="Villa garden landscape with basalt stone terraces, manicured lawn, and warm evening lighting"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Services', url: '/services/' },
   ]}
   faqSchema={true}
-  pageType="Service"
+  pageType="CollectionPage"
 >
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Services</span>
+        <ol>
+          <li><a href="/">Home</a><span aria-hidden="true">/</span></li>
+          <li><span aria-current="page">Services</span></li>
+        </ol>
       </nav>
       <p class="eyebrow">What We Do</p>
       <h1 class="display-title">
@@ -131,6 +134,8 @@ import { siteConfig } from '@/data/site';
     eyebrow="Plan Your Space"
     heading="Ready to discuss your garden, terrace, or irrigation setup?"
     subcopy="Send us a message on WhatsApp. We visit your site, take measurements, share a visual garden preview and quote, and build it start to finish."
+    secondaryHref="/contact/"
+    secondaryLabel="Contact & Phone"
   />
 </BaseLayout>
 

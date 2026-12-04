@@ -7,8 +7,10 @@ import { siteConfig } from '@/data/site';
 ---
 
 <BaseLayout
-  title="About Us | A.S. Nursery & Landscapers, Kadiam (Near Rajahmundry)"
-  description="Based in Kadiam near Rajahmundry, Andhra Pradesh, A.S. Nursery & Landscapers brings healthy Godavari-grown plants and complete start-to-finish landscaping across Andhra Pradesh and Telangana."
+  title="About A.S. Nursery & Landscapers | Kadiam, Rajahmundry"
+  description="Rooted in Kadiam near Rajahmundry, A.S. Nursery & Landscapers supplies Godavari-grown plants and full start-to-finish landscaping across AP & Telangana."
+  ogImage={siteConfig.images.nurserySanctuary}
+  ogImageAlt="Sunlit nursery conservatory in Kadiam with healthy palms, flowering shrubs, and terracotta planters"
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'About', url: '/about/' },
@@ -19,9 +21,10 @@ import { siteConfig } from '@/data/site';
     <div class="container about-hero-grid">
       <div>
         <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">About</span>
+          <ol>
+            <li><a href="/">Home</a><span aria-hidden="true">/</span></li>
+            <li><span aria-current="page">About</span></li>
+          </ol>
         </nav>
         <p class="eyebrow">About Us &middot; Kadiam, Andhra Pradesh</p>
         <h1 class="display-title">
@@ -143,6 +146,8 @@ import { siteConfig } from '@/data/site';
     eyebrow="Get in Touch"
     heading="Planning a garden or terrace in Andhra Pradesh or Telangana?"
     subcopy="Send us a message on WhatsApp or call +91 77025 99102 to book an on-site visit and exact measurement."
+    secondaryHref="/contact/"
+    secondaryLabel="Contact & Phone"
   />
 </BaseLayout>
 

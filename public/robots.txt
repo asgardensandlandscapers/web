@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Update this URL after configuring your production domain in astro.config.mjs
-Sitemap: https://asnurserylandscapers.example/sitemap-index.xml
+Sitemap: https://asnurseryandlandscapers.netlify.app/sitemap-index.xml

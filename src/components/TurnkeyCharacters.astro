@@ -1,9 +1,25 @@
 ---
-/**
- * Rich editorial architectural & botanical SVG character scenes for the mobile
- * Turnkey Process overlapping stage (< 960px).
- * Uses layered shading, soft sun gradients, organic foliage, and refined character proportions.
- */
+import { Image } from 'astro:assets';
+import { siteConfig } from '@/data/site';
+
+const stepImages = [
+  {
+    src: siteConfig.images.step01Visit,
+    alt: 'Landscape specialist measuring a sunlit garden plot with a brass tape and clipboard',
+  },
+  {
+    src: siteConfig.images.step02Design,
+    alt: 'Landscape designer showing a colourful garden plan with stone paths and trees on an easel',
+  },
+  {
+    src: siteConfig.images.step03Plants,
+    alt: 'Nursery gardener carrying a healthy potted plant beside natural stone slabs in a timber nursery',
+  },
+  {
+    src: siteConfig.images.step04Setup,
+    alt: 'Garden team watering flower beds and setting warm garden lighting under a blooming Plumeria tree',
+  },
+];
 ---
 
 <div
@@ -12,370 +28,20 @@
   data-active-step="0"
   aria-hidden="true"
 >
-  <!-- STEP 01: Site Visit & Exact Measurements -->
-  <div class="character-scene is-active" data-scene="0">
-    <svg class="asg-step-svg asg-step-01" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="sunWash1" cx="0.78" cy="0.28" r="0.55">
-          <stop offset="0%" stop-color="#C8B084" stop-opacity="0.34" />
-          <stop offset="60%" stop-color="#EAE4D8" stop-opacity="0.18" />
-          <stop offset="100%" stop-color="#F5F2EB" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="earthGrad1" x1="0" y1="160" x2="0" y2="220" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#E3DCCE" />
-          <stop offset="100%" stop-color="#EDE7DA" stop-opacity="0" />
-        </linearGradient>
-      </defs>
-
-      <!-- Warm Sun Wash & Architectural Garden Wall -->
-      <rect width="360" height="220" fill="url(#sunWash1)" />
-      <path d="M 0 180 H 360 V 220 H 0 Z" fill="url(#earthGrad1)" />
-      <path d="M 34 180 V 96 H 170 V 180" fill="#EAE4D8" opacity="0.6" />
-      <path d="M 34 96 H 170" stroke="#9B8155" stroke-width="1" opacity="0.45" />
-      <path d="M 48 180 L 76 154 H 316 L 336 180 Z" fill="#E6DFD1" />
-
-      <!-- Solar Arc & Glowing Morning Sun -->
-      <g class="layer-solar">
-        <path class="anim-sun-arc" pathLength="100" d="M 148 152 A 92 92 0 0 1 324 124" stroke="#9B8155" stroke-width="1.25" stroke-dasharray="3.5 4.5" stroke-linecap="round" />
-        <g class="anim-sun-orb" style="transform-origin: 282px 72px;">
-          <circle cx="282" cy="72" r="22" fill="#EAE4D8" opacity="0.75" />
-          <circle cx="282" cy="72" r="14" fill="#9E5A3E" opacity="0.2" />
-          <circle cx="282" cy="72" r="9.5" fill="#9E5A3E" />
-          <circle cx="282" cy="72" r="25" stroke="#9B8155" stroke-width="0.9" stroke-dasharray="2 3.5" />
-        </g>
-      </g>
-
-      <!-- Ground Line & Perspective Grid -->
-      <line x1="22" y1="180" x2="338" y2="180" stroke="#14241C" stroke-width="1.4" stroke-linecap="round" />
-      <line x1="86" y1="164" x2="306" y2="164" stroke="#5C6F61" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.5" />
-
-      <!-- Lush Right-Side Shrubbery & Ornate Grasses -->
-      <g class="layer-foliage">
-        <path d="M 272 180 C 269 156 284 140 298 140 C 313 140 322 154 322 180 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 288 180 C 287 161 296 149 306 149 C 316 149 322 162 322 180 Z" fill="#243B2E" opacity="0.32" />
-        <path d="M 250 180 C 250 166 259 157 268 158 C 276 159 281 168 281 180 Z" fill="#D9D2C3" stroke="#14241C" stroke-width="1.2" />
-        <path d="M 298 180 L 298 151 M 298 164 L 308 156 M 298 160 L 289 154" stroke="#14241C" stroke-width="1.05" stroke-linecap="round" />
-        <!-- Grass tufts -->
-        <path d="M 244 180 Q 238 166 232 161 M 246 180 Q 245 164 248 158 M 248 180 Q 254 168 258 164" stroke="#5C6F61" stroke-width="1.15" stroke-linecap="round" />
-      </g>
-
-      <!-- Studio Landscaper Character (Refined Proportions & Shading) -->
-      <g class="layer-character anim-char-breathe" style="transform-origin: 112px 180px;">
-        <!-- Ground Shadow -->
-        <ellipse cx="112" cy="181" rx="22" ry="3.2" fill="#14241C" opacity="0.14" />
-        <!-- Boots -->
-        <path d="M 93 180 L 94 173 L 106 173 L 108 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" stroke-linejoin="round" />
-        <path d="M 118 180 L 118 173 L 131 173 L 134 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" stroke-linejoin="round" />
-        <!-- Tailored Sage Trousers with Fold -->
-        <path d="M 98 126 L 124 126 L 130 173 L 119 173 L 112 142 L 105 173 L 94 173 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M 111 126 L 113 142" stroke="#14241C" stroke-width="0.95" opacity="0.55" />
-        <!-- Linen Overshirt with Pocket & Collar -->
-        <path d="M 95 88 Q 111 82 127 88 L 132 110 L 126 127 L 97 127 L 92 109 Z" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M 103 87 L 111 94 L 119 87" stroke="#14241C" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M 97 122 H 125" stroke="#9B8155" stroke-width="1.4" />
-        <!-- Neck, Head & Hair -->
-        <rect x="108" y="80" width="6" height="6" fill="#F5F2EB" stroke="#14241C" stroke-width="1.15" />
-        <circle cx="111" cy="73" r="8.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" />
-        <path d="M 103 73 C 103 65 112 64 117 69" fill="#14241C" opacity="0.85" />
-        <circle cx="115.5" cy="73" r="1" fill="#14241C" />
-        <!-- Woven Sun Hat -->
-        <path d="M 99 69 Q 102 56 111 56 Q 120 56 123 69 Z" fill="#EAE4D8" stroke="#14241C" stroke-width="1.3" />
-        <path d="M 100 66.5 H 122" stroke="#9E5A3E" stroke-width="2.2" />
-        <path d="M 88 70 Q 111 66 135 71" stroke="#14241C" stroke-width="1.4" stroke-linecap="round" />
-        <!-- Clipboard Arm -->
-        <g class="anim-clipboard-tilt" style="transform-origin: 128px 104px;">
-          <path d="M 122 91 L 134 105" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" />
-          <rect x="131" y="96" width="18" height="24" rx="2" transform="rotate(-12 140 108)" fill="#EAE4D8" stroke="#14241C" stroke-width="1.25" />
-          <rect x="136" y="95" width="7" height="3" rx="0.8" transform="rotate(-12 140 108)" fill="#9B8155" />
-          <line x1="136" y1="104" x2="146" y2="102" stroke="#5C6F61" stroke-width="1" stroke-linecap="round" />
-          <line x1="137" y1="109" x2="144" y2="107.5" stroke="#5C6F61" stroke-width="1" stroke-linecap="round" />
-          <line x1="138" y1="114" x2="145" y2="112.5" stroke="#9E5A3E" stroke-width="1" stroke-linecap="round" />
-        </g>
-        <!-- Measuring Tape Arm -->
-        <path d="M 99 94 L 112 115 L 125 116" fill="none" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="126" cy="116" r="4.2" fill="#9B8155" stroke="#14241C" stroke-width="1.25" />
-        <circle cx="126" cy="116" r="1.4" fill="#FAF8F3" />
-      </g>
-
-      <!-- Brass Measuring Tape & Ground Marker -->
-      <g class="layer-measure">
-        <path class="anim-tape-draw" pathLength="100" d="M 130 117 L 268 164" stroke="#9B8155" stroke-width="1.8" stroke-linecap="round" />
-        <path class="anim-tape-ticks" pathLength="100" d="M 135 119 L 264 162.5" stroke="#14241C" stroke-width="0.9" stroke-dasharray="1 5" opacity="0.65" />
-        <path d="M 268 152 L 268 176" stroke="#14241C" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx="268" cy="152" r="2.8" fill="#9E5A3E" stroke="#14241C" stroke-width="1.1" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- STEP 02: Visual Garden Design & Quote -->
-  <div class="character-scene" data-scene="1">
-    <svg class="asg-step-svg asg-step-02" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="archGrad2" x1="0" y1="40" x2="0" y2="180" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#EAE4D8" />
-          <stop offset="100%" stop-color="#E2DACB" />
-        </linearGradient>
-      </defs>
-
-      <!-- Studio Architectural Niche & Horizon -->
-      <path d="M 34 180 V 82 A 70 70 0 0 1 174 82 V 180 Z" fill="url(#archGrad2)" />
-      <path d="M 46 180 V 86 A 58 58 0 0 1 162 86 V 180" stroke="#9B8155" stroke-width="0.8" opacity="0.4" />
-      <line x1="22" y1="180" x2="338" y2="180" stroke="#14241C" stroke-width="1.4" stroke-linecap="round" />
-
-      <!-- Easel Legs & Framed Visual Garden Preview Board -->
-      <g class="layer-preview-frame">
-        <line x1="204" y1="142" x2="188" y2="180" stroke="#9B8155" stroke-width="2" stroke-linecap="round" />
-        <line x1="296" y1="142" x2="312" y2="180" stroke="#9B8155" stroke-width="2" stroke-linecap="round" />
-        <line x1="250" y1="142" x2="250" y2="180" stroke="#5C6F61" stroke-width="1.4" stroke-linecap="round" />
-
-        <rect x="176" y="38" width="152" height="114" rx="4" fill="#D9D1C2" />
-        <rect x="171" y="33" width="152" height="114" rx="4" fill="#FAF8F3" stroke="#14241C" stroke-width="1.4" />
-
-        <!-- Blueprint Layout Zones -->
-        <line x1="181" y1="133" x2="312" y2="133" stroke="#9B8155" stroke-width="0.9" stroke-dasharray="2 3" />
-        <line x1="264" y1="44" x2="264" y2="139" stroke="#9B8155" stroke-width="0.9" stroke-dasharray="2 3" />
-
-        <path class="anim-blueprint-draw" pathLength="100" d="M 184 48 H 253 V 121 H 184 Z" fill="#EAE4D8" fill-opacity="0.35" stroke="#5C6F61" stroke-width="1" stroke-dasharray="3 2" />
-
-        <!-- Canopy Trees in Plan -->
-        <g class="anim-canopy-pop" style="transform-origin: 208px 74px;">
-          <circle cx="208" cy="74" r="18" fill="#5C6F61" opacity="0.3" />
-          <circle class="anim-blueprint-draw" pathLength="100" cx="208" cy="74" r="18" stroke="#14241C" stroke-width="1.25" />
-          <circle cx="208" cy="74" r="2.5" fill="#14241C" />
-        </g>
-        <g class="anim-canopy-pop-delay" style="transform-origin: 240px 66px;">
-          <circle cx="240" cy="66" r="12" fill="#EAE4D8" />
-          <circle class="anim-blueprint-draw" pathLength="100" cx="240" cy="66" r="12" stroke="#5C6F61" stroke-width="1.2" />
-        </g>
-
-        <!-- Curved Stone Stepping Path -->
-        <g class="anim-pavers-fade">
-          <rect x="192" y="102" width="13" height="8" rx="2.5" fill="#9E5A3E" />
-          <rect x="210" y="106" width="13" height="8" rx="2.5" fill="#9E5A3E" />
-          <rect x="228" y="100" width="13" height="8" rx="2.5" fill="#9E5A3E" />
-        </g>
-
-        <!-- Elevation Vignette & Clear Quote Lines -->
-        <g class="anim-quote-lines">
-          <rect x="272" y="49" width="38" height="22" rx="2" fill="#EAE4D8" stroke="#14241C" stroke-width="1" />
-          <path d="M 278 65 Q 290 52 304 63" stroke="#5C6F61" stroke-width="1.25" stroke-linecap="round" />
-          <line class="anim-blueprint-draw" pathLength="100" x1="272" y1="84" x2="310" y2="84" stroke="#14241C" stroke-width="1.25" stroke-linecap="round" />
-          <line class="anim-blueprint-draw" pathLength="100" x1="272" y1="94" x2="300" y2="94" stroke="#9B8155" stroke-width="1.25" stroke-linecap="round" />
-          <line class="anim-blueprint-draw" pathLength="100" x1="272" y1="104" x2="306" y2="104" stroke="#5C6F61" stroke-width="1.25" stroke-linecap="round" />
-          <line class="anim-blueprint-draw" pathLength="100" x1="272" y1="118" x2="310" y2="118" stroke="#9E5A3E" stroke-width="1.8" stroke-linecap="round" />
-        </g>
-
-        <path class="anim-brass-scale" pathLength="100" d="M 184 139 H 236 M 184 136 V 142 M 210 137 V 141 M 236 136 V 142" stroke="#9B8155" stroke-width="1.25" stroke-linecap="round" />
-      </g>
-
-      <!-- Studio Designer Character -->
-      <g class="layer-character anim-char-breathe" style="transform-origin: 104px 180px;">
-        <ellipse cx="104" cy="181" rx="22" ry="3.2" fill="#14241C" opacity="0.14" />
-        <path d="M 88 180 L 89 173 L 101 173 L 102 180 Z" fill="#14241C" />
-        <path d="M 110 180 L 110 173 L 122 173 L 124 180 Z" fill="#14241C" />
-        <path d="M 92 125 L 116 125 L 120 173 L 110 173 L 104 142 L 98 173 L 89 173 Z" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M 88 87 Q 104 81 120 87 L 124 113 L 118 127 L 90 127 L 86 111 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M 96 86 L 104 95 L 112 86" stroke="#14241C" stroke-width="1.1" />
-        <circle cx="104" cy="72" r="8.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" />
-        <path d="M 95 72 C 94 63 103 59 111 63 C 113 64 115 67 113 70 C 107 66 100 68 98 74 Z" fill="#14241C" />
-        <circle cx="109" cy="72" r="1" fill="#14241C" />
-        <!-- Rolled Design Scroll -->
-        <g transform="rotate(-18 85 110)">
-          <rect x="76" y="96" width="10" height="26" rx="3.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.25" />
-          <ellipse cx="81" cy="96" rx="5" ry="2" fill="#EAE4D8" stroke="#14241C" stroke-width="1.1" />
-          <line x1="76" y1="109" x2="86" y2="109" stroke="#9B8155" stroke-width="2" />
-        </g>
-        <!-- Stylus Arm Pointing to Plan -->
-        <g class="anim-stylus-point" style="transform-origin: 118px 94px;">
-          <path d="M 118 94 L 138 100 L 160 87" fill="none" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-          <line x1="157" y1="89" x2="173" y2="79" stroke="#9B8155" stroke-width="1.5" stroke-linecap="round" />
-        </g>
-      </g>
-    </svg>
-  </div>
-
-  <!-- STEP 03: Agreement & Plant Selection -->
-  <div class="character-scene" data-scene="2">
-    <svg class="asg-step-svg asg-step-03" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Sunlit Timber Nursery Canopy -->
-      <g class="layer-backdrop">
-        <path d="M 42 180 V 50 H 318 V 180" stroke="#DDD5C5" stroke-width="2.4" />
-        <path d="M 42 50 L 180 28 L 318 50" stroke="#DDD5C5" stroke-width="2" stroke-linecap="round" />
-        <line x1="112" y1="39" x2="112" y2="180" stroke="#E4DDD0" stroke-width="1.1" />
-        <line x1="248" y1="39" x2="248" y2="180" stroke="#E4DDD0" stroke-width="1.1" />
-        <!-- Dappled Sunlight Rays -->
-        <polygon points="130,36 168,32 216,180 162,180" fill="#FAF8F3" opacity="0.45" />
-        <line x1="22" y1="180" x2="338" y2="180" stroke="#14241C" stroke-width="1.4" stroke-linecap="round" />
-      </g>
-
-      <!-- Tall Reserved Palm / Specimen Planter (Right) -->
-      <g class="layer-reserved-plant">
-        <g class="anim-leaf-sway-slow" style="transform-origin: 292px 124px;">
-          <path d="M 292 124 Q 287 86 274 62" stroke="#14241C" stroke-width="1.3" stroke-linecap="round" />
-          <path d="M 292 124 Q 299 84 316 58" stroke="#14241C" stroke-width="1.3" stroke-linecap="round" />
-          <path d="M 274 62 C 264 73 270 90 284 92 C 289 80 284 68 274 62 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.25" />
-          <path d="M 316 58 C 324 72 316 88 300 90 C 297 78 304 65 316 58 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.25" />
-          <path d="M 294 102 C 285 84 291 64 298 50 C 306 66 304 86 294 102 Z" fill="#14241C" />
-        </g>
-        <path d="M 274 124 H 310 L 305 180 H 279 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <path d="M 279 124 L 282 180" stroke="#14241C" stroke-width="0.9" opacity="0.25" />
-        <rect x="271" y="119" width="42" height="6" rx="1.8" fill="#9E5A3E" stroke="#14241C" stroke-width="1.3" />
-        <!-- Brass Reserved Tag -->
-        <g class="anim-tag-swing" style="transform-origin: 304px 125px;">
-          <line x1="304" y1="125" x2="304" y2="136" stroke="#14241C" stroke-width="1" />
-          <rect x="298" y="136" width="12" height="16" rx="1.8" fill="#9B8155" stroke="#14241C" stroke-width="1.15" />
-          <circle cx="304" cy="140" r="1.2" fill="#FAF8F3" />
-        </g>
-      </g>
-
-      <!-- Stacked Natural Limestone Slabs -->
-      <g class="layer-stone-slabs">
-        <rect x="198" y="173" width="9" height="7" fill="#9B8155" stroke="#14241C" stroke-width="1.1" />
-        <rect x="246" y="173" width="9" height="7" fill="#9B8155" stroke="#14241C" stroke-width="1.1" />
-        <rect x="186" y="160" width="80" height="13" rx="1.8" fill="#EAE4D8" stroke="#14241C" stroke-width="1.3" />
-        <rect x="192" y="147" width="76" height="13" rx="1.8" fill="#FAF8F3" stroke="#14241C" stroke-width="1.3" />
-        <rect x="188" y="134" width="74" height="13" rx="1.8" fill="#EAE4D8" stroke="#14241C" stroke-width="1.3" />
-        <line x1="196" y1="166.5" x2="238" y2="166.5" stroke="#5C6F61" stroke-width="0.9" opacity="0.45" />
-        <circle cx="246" cy="140.5" r="1.2" fill="#9B8155" />
-        <circle cx="251" cy="138.5" r="0.9" fill="#9B8155" />
-      </g>
-
-      <!-- Nursery Gardener Character -->
-      <g class="layer-character anim-char-breathe" style="transform-origin: 108px 180px;">
-        <ellipse cx="108" cy="181" rx="22" ry="3.2" fill="#14241C" opacity="0.14" />
-        <path d="M 92 180 L 93 173 L 105 173 L 107 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 114 180 L 114 173 L 126 173 L 128 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 96 128 L 120 128 L 124 173 L 115 173 L 109 144 L 103 173 L 94 173 Z" fill="#14241C" />
-        <path d="M 93 90 Q 108 85 123 90 L 125 128 H 93 Z" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" />
-        <path d="M 97 99 H 121 L 124 143 H 95 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.3" stroke-linejoin="round" />
-        <rect x="103" y="114" width="11" height="9" rx="1" fill="#14241C" opacity="0.2" />
-        <circle cx="108" cy="75" r="8.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" />
-        <circle cx="112.5" cy="74.5" r="1" fill="#14241C" />
-        <path d="M 99 70 C 100 62 114 61 117 69 L 124 70" fill="#9E5A3E" stroke="#14241C" stroke-width="1.3" stroke-linecap="round" />
-
-        <!-- Potted Plant Cradled in Arms -->
-        <g class="layer-carried-pot">
-          <g class="anim-leaf-sway" style="transform-origin: 144px 100px;">
-            <path d="M 144 100 Q 138 78 126 64" stroke="#14241C" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M 144 100 Q 150 76 164 62" stroke="#14241C" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M 144 100 Q 144 74 145 54" stroke="#14241C" stroke-width="1.25" stroke-linecap="round" />
-            <path d="M 126 64 C 113 69 114 85 130 86 C 136 80 134 70 126 64 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.2" />
-            <path d="M 164 62 C 176 69 173 86 157 86 C 152 79 156 69 164 62 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.2" />
-            <path d="M 145 54 C 135 63 137 79 145 81 C 153 79 155 63 145 54 Z" fill="#14241C" />
-          </g>
-          <path d="M 131 102 H 157 L 153 128 H 135 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.3" />
-          <rect x="129" y="97" width="30" height="5.5" rx="1.4" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" />
-          <path d="M 103 97 L 118 118 L 136 118" fill="none" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="136" cy="118" r="2.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.15" />
-        </g>
-      </g>
-    </svg>
-  </div>
-
-  <!-- STEP 04: Start-to-Finish Setup -->
-  <div class="character-scene" data-scene="3">
-    <svg class="asg-step-svg asg-step-04" viewBox="0 0 360 220" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Warm Courtyard Wall & Arch Niche -->
-      <g class="layer-backdrop">
-        <rect x="38" y="90" width="284" height="90" fill="#EAE4D8" />
-        <path d="M 164 180 V 120 A 38 38 0 0 1 240 120 V 180 Z" fill="#FAF8F3" stroke="#14241C" stroke-width="1.2" opacity="0.9" />
-        <line x1="22" y1="180" x2="338" y2="180" stroke="#14241C" stroke-width="1.4" stroke-linecap="round" />
-      </g>
-
-      <!-- Sculptural Blooming Plumeria Tree -->
-      <g class="layer-plumeria">
-        <path d="M 48 180 C 48 136 44 100 58 72 C 68 54 96 44 134 42" stroke="#14241C" stroke-width="5" stroke-linecap="round" />
-        <path d="M 60 70 C 82 62 112 64 144 58" stroke="#14241C" stroke-width="2.6" stroke-linecap="round" />
-        <g class="anim-leaf-sway-slow" style="transform-origin: 78px 56px;">
-          <ellipse cx="88" cy="40" rx="16" ry="5.5" transform="rotate(-24 88 40)" fill="#5C6F61" stroke="#14241C" stroke-width="1.2" />
-          <ellipse cx="112" cy="36" rx="16" ry="5.5" transform="rotate(8 112 36)" fill="#14241C" />
-          <ellipse cx="136" cy="47" rx="15" ry="5" transform="rotate(26 136 47)" fill="#5C6F61" stroke="#14241C" stroke-width="1.2" />
-          <ellipse cx="152" cy="58" rx="14" ry="5" transform="rotate(-10 152 58)" fill="#5C6F61" stroke="#14241C" stroke-width="1.2" />
-          <ellipse cx="68" cy="56" rx="13" ry="5" transform="rotate(-48 68 56)" fill="#14241C" />
-          <g transform="translate(100, 48)">
-            <circle cx="0" cy="-5" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="4.8" cy="-1.6" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="3" cy="4" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="-3" cy="4" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="-4.8" cy="-1.6" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="0" cy="0" r="2.4" fill="#9B8155" />
-          </g>
-          <g transform="translate(144, 44) scale(0.9)">
-            <circle cx="0" cy="-5" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="4.8" cy="-1.6" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="3" cy="4" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="-3" cy="4" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="-4.8" cy="-1.6" r="3.6" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-            <circle cx="0" cy="0" r="2.4" fill="#9B8155" />
-          </g>
-        </g>
-      </g>
-
-      <!-- Teak & Stone Courtyard Bench -->
-      <g class="layer-bench">
-        <rect x="166" y="153" width="11" height="27" fill="#EAE4D8" stroke="#14241C" stroke-width="1.25" />
-        <rect x="228" y="153" width="11" height="27" fill="#EAE4D8" stroke="#14241C" stroke-width="1.25" />
-        <rect x="158" y="145" width="88" height="8" rx="1.8" fill="#9B8155" stroke="#14241C" stroke-width="1.35" />
-        <line x1="164" y1="149" x2="240" y2="149" stroke="#14241C" stroke-width="0.8" opacity="0.45" />
-      </g>
-
-      <!-- Craftsman 1 (Watering Courtyard Foliage) -->
-      <g class="layer-craftsman-1 anim-char-breathe" style="transform-origin: 96px 180px;">
-        <path d="M 82 180 L 83 174 L 93 174 L 95 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 101 180 L 101 174 L 112 174 L 114 180 Z" fill="#9E5A3E" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 86 135 L 106 135 L 110 174 L 102 174 L 96 149 L 91 174 L 83 174 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.3" />
-        <path d="M 86 102 Q 98 97 109 103 L 108 135 H 85 Z" fill="#FAF8F3" stroke="#14241C" stroke-width="1.3" />
-        <circle cx="101" cy="90" r="7.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.3" />
-        <path d="M 93 88 C 94 80 105 80 108 87" fill="#14241C" />
-        <g class="anim-can-tilt" style="transform-origin: 120px 128px;">
-          <path d="M 103 107 L 116 125" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" />
-          <rect x="115" y="122" width="16" height="14" rx="2" fill="#9B8155" stroke="#14241C" stroke-width="1.25" />
-          <path d="M 115 124 C 109 121 109 132 115 132" stroke="#14241C" stroke-width="1.2" />
-          <path d="M 131 131 L 144 123" stroke="#9B8155" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M 131 131 L 144 123" stroke="#14241C" stroke-width="1.2" stroke-linecap="round" />
-        </g>
-        <path class="anim-water-drop" pathLength="100" d="M 145 125 Q 151 143 152 162" stroke="#5C6F61" stroke-width="1.25" stroke-dasharray="2.5 3.5" stroke-linecap="round" />
-        <path class="anim-water-drop-2" pathLength="100" d="M 148 126 Q 156 143 158 163" stroke="#5C6F61" stroke-width="1.05" stroke-dasharray="2 4" stroke-linecap="round" />
-        <ellipse class="anim-ripple" cx="154" cy="176" rx="9" ry="2.5" stroke="#5C6F61" stroke-width="1.05" />
-      </g>
-
-      <!-- Foreground Foliage Bed -->
-      <g class="layer-foreground-bed">
-        <path d="M 130 180 C 131 167 140 160 148 165 C 155 159 166 166 166 180 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.25" />
-        <path d="M 142 180 C 143 171 151 168 156 180 Z" fill="#14241C" />
-      </g>
-
-      <!-- Craftsman 2 (Placing Warm Courtyard Lantern) -->
-      <g class="layer-craftsman-2">
-        <path d="M 294 180 H 312 L 315 175 L 296 174 Z" fill="#14241C" />
-        <path d="M 285 138 L 306 142 L 309 175 H 295 L 292 155 L 278 169 L 273 163 Z" fill="#14241C" />
-        <path d="M 283 105 Q 297 100 308 109 L 306 142 L 284 138 Z" fill="#5C6F61" stroke="#14241C" stroke-width="1.35" stroke-linejoin="round" />
-        <circle cx="288" cy="94" r="7.5" fill="#FAF8F3" stroke="#14241C" stroke-width="1.35" />
-        <path d="M 282 88 C 286 82 296 84 296 92" fill="#9E5A3E" stroke="#14241C" stroke-width="1.2" />
-        <path d="M 286 112 L 273 136 L 265 154" fill="none" stroke="#14241C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-      </g>
-
-      <!-- Glowing Garden Bollard Lantern -->
-      <g class="layer-lantern">
-        <ellipse class="anim-lantern-aura" cx="262" cy="166" rx="16" ry="13" fill="#9B8155" opacity="0.22" />
-        <rect x="254" y="155" width="16" height="25" rx="2" fill="#14241C" />
-        <rect class="anim-lantern-core" x="258" y="160" width="8" height="13" rx="1" fill="#FAF8F3" />
-        <path d="M 259 155 V 151.5 H 265 V 155" stroke="#9B8155" stroke-width="1.4" />
-      </g>
-
-      <!-- Gentle Drifting Plumeria Blossom -->
-      <g class="anim-petal-drift" style="transform-origin: 202px 98px;">
-        <g transform="translate(202, 98) scale(0.82)">
-          <circle cx="0" cy="-4" r="3" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-          <circle cx="3.8" cy="-1.2" r="3" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-          <circle cx="2.4" cy="3.2" r="3" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-          <circle cx="-2.4" cy="3.2" r="3" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-          <circle cx="-3.8" cy="-1.2" r="3" fill="#FAF8F3" stroke="#14241C" stroke-width="0.95" />
-          <circle cx="0" cy="0" r="2" fill="#9B8155" />
-        </g>
-      </g>
-    </svg>
-  </div>
+  {
+    stepImages.map((img, idx) => (
+      <div class={`character-scene ${idx === 0 ? 'is-active' : ''}`} data-scene={idx}>
+        <Image
+          src={img.src}
+          alt={img.alt}
+          widths={[480, 760, 1080]}
+          sizes="100vw"
+          loading={idx === 0 ? 'eager' : 'lazy'}
+          class="step-art-img"
+        />
+      </div>
+    ))
+  }
 </div>
 
 <style>
@@ -386,7 +52,7 @@
     right: 0;
     height: 52%;
     z-index: 0;
-    background: linear-gradient(180deg, var(--bg-ivory) 0%, #ede7da 84%, #e4ddd0 100%);
+    background-color: #f6f3eb;
     overflow: hidden;
     pointer-events: none;
   }
@@ -395,200 +61,44 @@
     position: absolute;
     inset: 0;
     opacity: 0;
-    transform: translateY(10px) scale(1.02);
+    transform: scale(1.02);
     transition:
       opacity 0.45s var(--ease-editorial),
-      transform 0.55s var(--ease-editorial);
+      transform 0.7s var(--ease-editorial);
   }
 
   .character-scene.is-active {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: scale(1);
   }
 
-  .asg-step-svg {
+  .step-art-img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
     display: block;
   }
 
-  @keyframes charBreathe {
-    0%,
-    100% {
-      transform: scaleY(1) translateY(0);
-    }
-    50% {
-      transform: scaleY(1.012) translateY(-0.8px);
-    }
+  .character-scene.is-active .step-art-img {
+    animation: gentleKenBurns 9s ease-in-out infinite alternate;
   }
 
-  @keyframes drawPath {
+  @keyframes gentleKenBurns {
     from {
-      stroke-dashoffset: 100;
+      transform: scale(1) translateY(0);
     }
     to {
-      stroke-dashoffset: 0;
+      transform: scale(1.035) translateY(-4px);
     }
-  }
-
-  @keyframes sunPulse {
-    0%,
-    100% {
-      transform: scale(1) rotate(0deg);
-    }
-    50% {
-      transform: scale(1.06) rotate(8deg);
-    }
-  }
-
-  @keyframes popIn {
-    0% {
-      transform: scale(0.78);
-      opacity: 0;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes leafSway {
-    0%,
-    100% {
-      transform: rotate(-2.2deg);
-    }
-    50% {
-      transform: rotate(2.6deg);
-    }
-  }
-
-  @keyframes tagSwing {
-    0%,
-    100% {
-      transform: rotate(-4deg);
-    }
-    50% {
-      transform: rotate(4deg);
-    }
-  }
-
-  @keyframes waterFlow {
-    from {
-      stroke-dashoffset: 24;
-    }
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes rippleExpand {
-    0% {
-      transform: scale(0.65);
-      opacity: 0.8;
-    }
-    100% {
-      transform: scale(1.45);
-      opacity: 0;
-    }
-  }
-
-  @keyframes petalDrift {
-    0% {
-      transform: translate(0, -8px) rotate(-12deg);
-      opacity: 0;
-    }
-    20% {
-      opacity: 1;
-    }
-    80% {
-      opacity: 0.95;
-    }
-    100% {
-      transform: translate(12px, 24px) rotate(18deg);
-      opacity: 0;
-    }
-  }
-
-  @keyframes lanternGlow {
-    0%,
-    100% {
-      opacity: 0.16;
-      transform: scale(0.95);
-    }
-    50% {
-      opacity: 0.36;
-      transform: scale(1.14);
-    }
-  }
-
-  .character-scene.is-active .anim-char-breathe {
-    animation: charBreathe 4.8s ease-in-out infinite;
-  }
-  .character-scene.is-active .anim-sun-orb {
-    animation: sunPulse 6s ease-in-out infinite;
-  }
-  .character-scene.is-active .anim-leaf-sway {
-    animation: leafSway 4.2s ease-in-out infinite;
-  }
-  .character-scene.is-active .anim-leaf-sway-slow {
-    animation: leafSway 5.8s ease-in-out infinite reverse;
-  }
-  .character-scene.is-active .anim-tag-swing {
-    animation: tagSwing 3.8s ease-in-out infinite;
-  }
-  .character-scene.is-active .anim-water-drop {
-    animation: waterFlow 1.1s linear infinite;
-  }
-  .character-scene.is-active .anim-water-drop-2 {
-    animation: waterFlow 1.3s linear infinite;
-  }
-  .character-scene.is-active .anim-ripple {
-    transform-origin: 154px 176px;
-    animation: rippleExpand 1.8s ease-out infinite;
-  }
-  .character-scene.is-active .anim-petal-drift {
-    animation: petalDrift 6.5s ease-in-out infinite;
-  }
-  .character-scene.is-active .anim-lantern-aura {
-    transform-origin: 262px 166px;
-    animation: lanternGlow 3.2s ease-in-out infinite;
-  }
-
-  .anim-sun-arc,
-  .anim-tape-draw,
-  .anim-tape-ticks,
-  .anim-blueprint-draw,
-  .anim-brass-scale {
-    stroke-dasharray: 100;
-    stroke-dashoffset: 100;
-  }
-
-  .character-scene.is-active .anim-sun-arc {
-    animation: drawPath 1.05s var(--ease-editorial) 0.08s forwards;
-  }
-  .character-scene.is-active .anim-tape-draw,
-  .character-scene.is-active .anim-tape-ticks {
-    animation: drawPath 0.85s var(--ease-editorial) 0.2s forwards;
-  }
-  .character-scene.is-active .anim-blueprint-draw {
-    animation: drawPath 0.95s var(--ease-editorial) 0.12s forwards;
-  }
-  .character-scene.is-active .anim-brass-scale {
-    animation: drawPath 0.65s var(--ease-editorial) 0.4s forwards;
-  }
-  .character-scene.is-active .anim-canopy-pop {
-    animation: popIn 0.55s var(--ease-editorial) 0.18s both;
-  }
-  .character-scene.is-active .anim-canopy-pop-delay {
-    animation: popIn 0.55s var(--ease-editorial) 0.32s both;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .character-scene,
-    .asg-step-svg * {
+    .character-scene.is-active .step-art-img {
       animation: none !important;
       transition: none !important;
-      stroke-dashoffset: 0 !important;
+      transform: none !important;
     }
   }
 </style>

@@ -9,6 +9,10 @@ import nurserySanctuary from '@/assets/images/nursery-sanctuary.jpg';
 import villaGarden from '@/assets/images/villa-garden.jpg';
 import waterCourtyard from '@/assets/images/water-courtyard.jpg';
 import terraceGarden from '@/assets/images/terrace-garden.jpg';
+import step01Visit from '@/assets/images/step-01-visit.jpg';
+import step02Design from '@/assets/images/step-02-design.jpg';
+import step03Plants from '@/assets/images/step-03-plants.jpg';
+import step04Setup from '@/assets/images/step-04-setup.jpg';
 import type { ImageMetadata } from 'astro';
 
 export interface NavItem {
@@ -252,5 +256,9 @@ export const siteConfig = {
     villaGarden,
     waterCourtyard,
     terraceGarden,
+    step01Visit,
+    step02Design,
+    step03Plants,
+    step04Setup,
   },
 };

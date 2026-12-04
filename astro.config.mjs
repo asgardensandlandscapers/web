@@ -1,14 +1,22 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Replace `site` with the live production domain once DNS is configured.
+// Live Netlify site URL (update if you connect a custom domain later).
 export default defineConfig({
-  site: 'https://asnurserylandscapers.example',
+  site: 'https://asnurseryandlandscapers.netlify.app',
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      changefreq: 'monthly',
-      priority: 0.7,
+      filter: (page) => !page.endsWith('/404/'),
+      serialize(item) {
+        if (item.url === 'https://asnurseryandlandscapers.netlify.app/') {
+          return { ...item, changefreq: 'weekly', priority: 1.0 };
+        }
+        if (item.url.includes('/services/')) {
+          return { ...item, changefreq: 'monthly', priority: 0.9 };
+        }
+        return { ...item, changefreq: 'monthly', priority: 0.8 };
+      },
     }),
   ],
   image: {

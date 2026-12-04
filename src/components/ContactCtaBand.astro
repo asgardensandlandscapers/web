@@ -5,12 +5,16 @@ export interface Props {
   eyebrow?: string;
   heading?: string;
   subcopy?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }
 
 const {
   eyebrow = 'Start Your Garden',
   heading = 'Invite us over to measure your space & share a garden preview.',
   subcopy = 'Message us on WhatsApp with your location in Andhra Pradesh or Telangana. We visit, measure, show you how your garden will look, and give you a clear start-to-finish quote.',
+  secondaryHref = '/services/',
+  secondaryLabel = 'View Services',
 } = Astro.props;
 ---
 
@@ -30,7 +34,7 @@ const {
       >
         Chat on WhatsApp
       </a>
-      <a href="/services/" class="btn btn--outline-light">View Services</a>
+      <a href={secondaryHref} class="btn btn--outline-light">{secondaryLabel}</a>
     </div>
   </div>
 </section>

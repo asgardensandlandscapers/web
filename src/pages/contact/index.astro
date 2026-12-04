@@ -5,7 +5,7 @@ import { siteConfig } from '@/data/site';
 
 <BaseLayout
   title="Contact & Site Visit | A.S. Nursery & Landscapers"
-  description="Call +91 77025 99102 or message A.S. Nursery & Landscapers on WhatsApp to book an on-site garden measurement anywhere in Andhra Pradesh or Telangana."
+  description="Call +91 77025 99102 or message A.S. Nursery & Landscapers on WhatsApp to book an on-site garden visit anywhere in Andhra Pradesh or Telangana."
   breadcrumbs={[
     { name: 'Home', url: '/' },
     { name: 'Contact', url: '/contact/' },
@@ -15,9 +15,10 @@ import { siteConfig } from '@/data/site';
   <section class="page-hero">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Contact</span>
+        <ol>
+          <li><a href="/">Home</a><span aria-hidden="true">/</span></li>
+          <li><span aria-current="page">Contact</span></li>
+        </ol>
       </nav>
       <p class="eyebrow">Site Visit &amp; Consultation</p>
       <h1 class="display-title">
@@ -49,7 +50,9 @@ import { siteConfig } from '@/data/site';
             </div>
             <div>
               <dt>Home Base</dt>
-              <dd>{siteConfig.contact.nurseryAddress}</dd>
+              <dd>
+                <a href="/about/">{siteConfig.contact.nurseryAddress}</a>
+              </dd>
             </div>
             <div>
               <dt>Service Area</dt>
